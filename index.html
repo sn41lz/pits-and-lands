@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Pits and lands: scratch a virtual CD</title>
+  <meta name="description" content="Scratch a virtual CD and hear exactly when the error correction gives up. Real Reed-Solomon, real interleaving, real spiral.">
+  <meta name="theme-color" content="#f6f4ef">
+  <link rel="stylesheet" href="style.css">
+  <script type="module" src="app.js"></script>
+</head>
+<body>
+  <header>
+    <h1>Pits and lands</h1>
+    <p>Drag across the disc to scratch it, then listen to what a CD player’s error correction can still recover.</p>
+  </header>
+
+  <main>
+    <section class="stage" aria-label="Disc">
+      <canvas id="disc" aria-label="Compact disc. Drag to scratch it."></canvas>
+      <ul class="legend">
+        <li><i class="c1"></i>Fixed by C1</li>
+        <li><i class="c2"></i>C1 gave up, C2 fixed it</li>
+        <li><i class="lost"></i>Lost</li>
+      </ul>
+      <p class="hint">The coloured marks are decoder output. The rainbow is decoration.</p>
+    </section>
+
+    <section class="controls" aria-label="Controls">
+      <div class="transport">
+        <button id="play" class="primary" disabled>Play</button>
+        <button id="clear">Clear disc</button>
+        <label class="file">Load audio…
+          <input id="file" type="file" accept="audio/*,.wav">
+        </label>
+      </div>
+      <p class="hint"><span id="busy" role="status">Encoding the disc…</span>
+        <span id="file-note">Up to 30 seconds of your own audio. It stays in your browser.</span></p>
+
+      <fieldset>
+        <legend>Damage</legend>
+        <div id="presets" class="buttons thirds"></div>
+        <p id="blurb" class="hint"></p>
+        <label class="row">Scratch width
+          <input id="width" type="range" min="0.1" max="3" step="0.1" value="0.5">
+          <output id="width-out">0.5 mm</output>
+        </label>
+      </fieldset>
+
+      <fieldset>
+        <legend>Laser position</legend>
+        <div id="listen" class="buttons halves"></div>
+        <label class="row">Radius
+          <input id="radius" type="range" min="25" max="58" step="0.1" value="40">
+          <output id="radius-out">40.0 mm</output>
+        </label>
+      </fieldset>
+
+      <fieldset>
+        <legend>When samples are lost</legend>
+        <div id="conceal" class="buttons thirds"></div>
+      </fieldset>
+
+      <div class="result">
+        <p id="verdict" role="status"></p>
+        <canvas id="wave" aria-label="Waveform of the decoded audio, lost samples in red"></canvas>
+        <dl id="stats"></dl>
+      </div>
+    </section>
+
+    <section class="scope" aria-label="Microscope">
+      <h2>Under the microscope</h2>
+      <p id="scope-note" class="hint">Point at the disc to move the microscope.</p>
+      <div class="bench">
+        <canvas id="pits" aria-label="Pits and lands on five neighbouring turns"></canvas>
+        <canvas id="signal" aria-label="Laser signal from the middle turn"></canvas>
+      </div>
+    </section>
+
+    <section class="notes">
+      <h2>What is real here</h2>
+      <p>The audio is encoded the way a CD is: two Reed-Solomon codes, cross-interleaving over 109 frames, and eight-to-fourteen modulation. Damage is applied to pits on a 1.6 µm spiral, read through a simulated laser spot, and decoded.</p>
+      <p><strong>Your audio repeats across the whole disc.</strong> Eight seconds of sound cover about 10 metres of track, but only a ring some 0.07 mm wide. So the loop tiles the disc, and the laser reads it at the radius you choose. A scratch then comes round four to eight times a second, as it would on a real disc.</p>
+      <p><strong>The laser never loses its place.</strong> A real player may skip or refuse to play a disc with a hole in it. This one always stays on track, so you hear the limit of the error correction alone.</p>
+      <p><strong>Scratch width means the width of the lost signal.</strong> Real scratches sit on the surface, 1.2 mm above the data, where the beam is wide and out of focus. A fine hairline there does far less harm than a gap of the same width here.</p>
+    </section>
+  </main>
+</body>
+</html>
