@@ -61,6 +61,7 @@ The first command writes one WAV per scratch. Run `node cli.mjs --help` for all 
 | Geometry | Archimedean spiral, 1.6 µm pitch, 25 to 58 mm radius, 1.3 m/s |
 | Optics | Gaussian spot for a 780 nm laser at NA 0.45, white noise, slicing at zero |
 | Damage | Shapes that remove some or all of the laser signal, applied along the track |
+| Built-in audio | Opening 4 bars of J. S. Bach's Cello Suite No. 1 (BWV 1007, public domain), synthesized via damped Karplus-Strong string modeling |
 
 ## What is not
 
